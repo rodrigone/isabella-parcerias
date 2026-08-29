@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Qual Yama e qual Niyama estão te chamando? · Myself Academy</title>
+<meta name="description" content="Um teste de 30 cards para descobrir qual Yama e qual Niyama mais falam sobre a sua vida agora. Baseado no livro Yamas e Niyamas, de Deborah Adele.">
+<meta name="theme-color" content="#f4efe7">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Qual Yama e qual Niyama estão te chamando agora?">
+<meta property="og:description" content="30 cards, 2 minutos. Descubra o par de princípios do Yoga que mais fala sobre a sua vida hoje.">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪷</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#2b2622;
+    --ink-soft:#6b6259;
+    --paper:#f4efe7;
+    --paper-deep:#eae2d5;
+    --rose:#c98f7e;
+    --plum:#6b5b73;
+    --leaf:#7d8a6f;
+    --gold:#b89154;
+    --line:#d8cdba;
+    --yes:#7d8a6f;
+    --no:#b8756a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--rose);color:#fff}
+  .wrap{max-width:620px;margin:0 auto;padding:0 22px}
+  .serif{font-family:'Fraunces',Georgia,serif;font-weight:300}
+  .eyebrow{
+    font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--rose);font-weight:600;
+  }
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+  .screen{display:none;animation:fade .5s ease both}
+  .screen.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  /* ---------- INTRO ---------- */
+  .intro{min-height:100svh;flex-direction:column;justify-content:center;padding:56px 0 40px;position:relative;overflow:hidden}
+  .intro.on{display:flex}
+  .intro::before{
+    content:"";position:absolute;top:-160px;right:-140px;
+    width:420px;height:420px;border-radius:50%;
+    background:radial-gradient(circle,rgba(201,143,126,.3),transparent 70%);
+    pointer-events:none;
+  }
+  .intro::after{
+    content:"";position:absolute;bottom:-180px;left:-160px;
+    width:400px;height:400px;border-radius:50%;
+    background:radial-gradient(circle,rgba(107,91,115,.2),transparent 70%);
+    pointer-events:none;
+  }
+  .intro .wrap{position:relative;z-index:1}
+  .intro h1{
+    font-family:'Fraunces',Georgia,serif;font-weight:300;
+    font-size:clamp(2.3rem,9vw,3.4rem);line-height:1.06;letter-spacing:-.02em;
+    margin-top:20px;
+  }
+  .intro h1 em{font-style:italic;color:var(--plum)}
+  .intro .lead{margin-top:24px;font-size:1.06rem;color:var(--ink-soft);font-weight:300;max-width:46ch}
+  .intro .lead + .lead{margin-top:14px}
+  .badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+  .badge{
+    border:1px solid var(--line);border-radius:100px;padding:7px 15px;
+    font-size:.78rem;color:var(--ink-soft);letter-spacing:.02em;background:rgba(255,255,255,.4);
+  }
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    background:var(--ink);color:var(--paper);
+    padding:17px 34px;border-radius:100px;
+    font-size:.96rem;font-weight:500;letter-spacing:.01em;
+    transition:transform .22s ease,background .22s ease;
+    width:100%;
+  }
+  .btn:hover{transform:translateY(-2px);background:#3d3630}
+  .btn:active{transform:translateY(0)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .btn.ghost:hover{background:rgba(255,255,255,.5)}
+  .btn.rose{background:var(--rose);color:#fff}
+  .btn.rose:hover{background:#bd8071}
+  .cta-row{margin-top:38px}
+  .book{
+    margin-top:34px;padding-top:22px;border-top:1px solid var(--line);
+    font-size:.85rem;color:var(--ink-soft);display:flex;gap:12px;align-items:flex-start;
+  }
+  .book b{font-weight:500;color:var(--ink)}
+
+  /* ---------- QUIZ ---------- */
+  .quiz{min-height:100svh;flex-direction:column;padding:22px 0 26px}
+  .quiz.on{display:flex}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:6px}
+  .count{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
+  .undo{font-size:.8rem;color:var(--ink-soft);border-bottom:1px solid var(--line);padding-bottom:2px}
+  .undo[disabled]{opacity:.3;cursor:default}
+  .bar{height:3px;background:var(--paper-deep);border-radius:2px;overflow:hidden;margin:14px 0 0}
+  .bar i{display:block;height:100%;width:0;background:var(--rose);border-radius:2px;transition:width .35s cubic-bezier(.2,.8,.3,1)}
+  .prompt{
+    text-align:center;margin:26px 0 16px;font-size:.8rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--ink-soft);
+  }
+  .deck{position:relative;flex:1;min-height:340px;max-height:460px;margin:0 auto;width:100%;max-width:400px;touch-action:none}
+  .card{
+    position:absolute;inset:0;background:#fffdf9;border:1px solid var(--line);
+    border-radius:22px;padding:34px 30px;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+    box-shadow:0 18px 40px -24px rgba(43,38,34,.45);
+    user-select:none;-webkit-user-select:none;cursor:grab;
+    will-change:transform;
+  }
+  .card:active{cursor:grabbing}
+  .card .qmark{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--rose);margin-bottom:20px}
+  .card p{
+    font-family:'Fraunces',Georgia,serif;font-weight:300;
+    font-size:clamp(1.35rem,5.4vw,1.75rem);line-height:1.28;letter-spacing:-.01em;
+  }
+  .card .hint{margin-top:22px;font-size:.78rem;color:var(--ink-soft);opacity:.75}
+  .stamp{
+    position:absolute;top:26px;padding:8px 16px;border-radius:8px;
+    font-size:.82rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+    border:2px solid currentColor;opacity:0;transition:opacity .12s linear;
+  }
+  .stamp.yes{left:24px;color:var(--yes);transform:rotate(-11deg)}
+  .stamp.no{right:24px;color:var(--no);transform:rotate(11deg)}
+  .actions{display:flex;gap:14px;justify-content:center;margin-top:26px}
+  .act{
+    flex:1;max-width:190px;border:1px solid var(--line);background:#fffdf9;
+    border-radius:100px;padding:15px 12px;font-size:.86rem;font-weight:500;
+    display:flex;align-items:center;justify-content:center;gap:9px;
+    transition:transform .18s ease,border-color .18s ease,background .18s ease;
+  }
+  .act:hover{transform:translateY(-2px)}
+  .act.no:hover{border-color:var(--no);color:var(--no)}
+  .act.yes:hover{border-color:var(--yes);color:var(--yes)}
+  .act svg{width:17px;height:17px;flex:none}
+  .keys{text-align:center;margin-top:16px;font-size:.74rem;color:var(--ink-soft);opacity:.7}
+
+  /* ---------- LOADING ---------- */
+  .loading{min-height:100svh;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:24px}
+  .loading.on{display:flex}
+  .lotus{width:56px;height:56px;animation:spin 3.4s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .loading p{font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:300;font-size:1.25rem;color:var(--ink-soft)}
+
+  /* ---------- RESULTADO ---------- */
+  .result{padding:44px 0 70px}
+  .r-head{text-align:center}
+  .r-head .eyebrow{display:block;margin-bottom:16px}
+  .arche{
+    font-family:'Fraunces',Georgia,serif;font-weight:300;font-style:italic;
+    font-size:clamp(2rem,7.6vw,2.9rem);line-height:1.1;letter-spacing:-.02em;
+  }
+  .arche-sub{margin-top:16px;color:var(--ink-soft);font-size:1rem;font-weight:300;max-width:44ch;margin-inline:auto}
+  .pair{display:grid;gap:16px;margin-top:38px}
+  .pill{
+    border-radius:20px;padding:26px 24px;border:1px solid var(--line);
+    background:#fffdf9;position:relative;overflow:hidden;
+  }
+  .pill::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--rose)}
+  .pill.niyama::before{background:var(--plum)}
+  .pill .tag{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--rose);font-weight:600}
+  .pill.niyama .tag{color:var(--plum)}
+  .pill h2{font-family:'Fraunces',Georgia,serif;font-weight:300;font-size:1.9rem;line-height:1.1;margin-top:10px}
+  .pill .trad{font-style:italic;color:var(--ink-soft);font-size:.95rem;margin-top:4px}
+  .pill .ess{margin-top:16px;font-size:.98rem;color:var(--ink-soft);font-weight:300}
+  .sec{margin-top:52px}
+  .sec-title{
+    font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-soft);
+    display:flex;align-items:center;gap:12px;margin-bottom:20px;
+  }
+  .sec-title::after{content:"";flex:1;height:1px;background:var(--line)}
+  .block{margin-bottom:34px}
+  .block h3{font-family:'Fraunces',Georgia,serif;font-weight:300;font-size:1.3rem;margin-bottom:14px}
+  .block h3 span{font-size:.68rem;font-family:'Inter',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--rose);display:block;margin-bottom:6px;font-weight:600}
+  .block.niyama h3 span{color:var(--plum)}
+  ul.list{list-style:none;display:grid;gap:11px}
+  ul.list li{position:relative;padding-left:22px;font-size:.97rem;color:var(--ink-soft);font-weight:300}
+  ul.list li::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:1px;background:var(--rose)}
+  .block.niyama ul.list li::before{background:var(--plum)}
+  .shadow-box{
+    margin-top:16px;background:var(--paper-deep);border-radius:14px;padding:20px 22px;
+    font-size:.95rem;color:var(--ink-soft);font-weight:300;
+  }
+  .shadow-box b{display:block;font-weight:600;color:var(--ink);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:8px}
+  .quote{
+    font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:300;
+    font-size:1.22rem;line-height:1.45;color:var(--ink);
+    border-left:2px solid var(--rose);padding-left:20px;margin:26px 0;
+  }
+  .quote small{display:block;font-family:'Inter',sans-serif;font-style:normal;font-size:.76rem;letter-spacing:.1em;color:var(--ink-soft);margin-top:12px;text-transform:uppercase}
+
+  /* ranking */
+  .rank{display:grid;gap:12px}
+  .rank-row{display:grid;grid-template-columns:132px 1fr 42px;gap:12px;align-items:center;font-size:.85rem}
+  .rank-row .nm{color:var(--ink);font-weight:400}
+  .rank-row .nm i{font-style:normal;color:var(--ink-soft);font-size:.74rem;display:block;letter-spacing:.06em}
+  .track{height:6px;background:var(--paper-deep);border-radius:4px;overflow:hidden}
+  .track i{display:block;height:100%;background:var(--rose);border-radius:4px;width:0;transition:width .9s cubic-bezier(.2,.8,.3,1)}
+  .rank-row.niyama .track i{background:var(--plum)}
+  .rank-row .pc{text-align:right;color:var(--ink-soft);font-size:.78rem;font-variant-numeric:tabular-nums}
+
+  /* ---------- GATE / FORM ---------- */
+  .gate{
+    margin-top:46px;border:1px solid var(--line);border-radius:22px;
+    background:#fffdf9;padding:32px 26px;position:relative;overflow:hidden;
+  }
+  .gate::before{
+    content:"";position:absolute;top:-90px;right:-90px;width:240px;height:240px;border-radius:50%;
+    background:radial-gradient(circle,rgba(201,143,126,.22),transparent 70%);pointer-events:none;
+  }
+  .gate-in{position:relative;z-index:1}
+  .gate h3{font-family:'Fraunces',Georgia,serif;font-weight:300;font-size:1.65rem;line-height:1.15;margin:12px 0 12px}
+  .gate p.sub{font-size:.95rem;color:var(--ink-soft);font-weight:300}
+  .peek{display:grid;gap:9px;margin:22px 0 26px}
+  .peek li{list-style:none;position:relative;padding-left:26px;font-size:.92rem;color:var(--ink-soft);font-weight:300}
+  .peek li::before{
+    content:"";position:absolute;left:0;top:.35em;width:15px;height:15px;border-radius:50%;
+    border:1px solid var(--rose);
+  }
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:7px}
+  .field input{
+    width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:12px;
+    background:var(--paper);font-family:inherit;font-size:1rem;color:var(--ink);
+    transition:border-color .2s ease,background .2s ease;
+  }
+  .field input:focus{outline:none;border-color:var(--rose);background:#fff}
+  .field input.err{border-color:var(--no);background:#fff}
+  .field .msg{font-size:.78rem;color:var(--no);margin-top:6px;display:none}
+  .field .msg.on{display:block}
+  .consent{display:flex;gap:11px;align-items:flex-start;margin:18px 0 20px;font-size:.82rem;color:var(--ink-soft);font-weight:300;line-height:1.5}
+  .consent input{margin-top:3px;width:17px;height:17px;accent-color:var(--rose);flex:none}
+  .privacy{font-size:.74rem;color:var(--ink-soft);opacity:.85;margin-top:16px;line-height:1.55}
+  .saved{font-size:.74rem;color:var(--leaf);margin-top:10px;opacity:0;transition:opacity .3s ease}
+  .saved.on{opacity:1}
+
+  .locked{position:relative}
+  .locked .veil{
+    position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(244,239,231,0) 0%,rgba(244,239,231,.85) 42%,var(--paper) 78%);
+    pointer-events:none;
+  }
+  .locked .inner{filter:blur(4px);opacity:.5;max-height:240px;overflow:hidden;pointer-events:none}
+
+  /* ---------- CTA FINAL ---------- */
+  .final{
+    margin-top:56px;background:var(--ink);color:var(--paper);
+    border-radius:24px;padding:40px 28px;text-align:center;
+  }
+  .final .eyebrow{color:var(--rose)}
+  .final h3{font-family:'Fraunces',Georgia,serif;font-weight:300;font-size:1.75rem;line-height:1.16;margin:14px 0 14px;color:#fff}
+  .final p{font-size:.96rem;color:#d6cec3;font-weight:300;max-width:40ch;margin:0 auto 26px}
+  .final .btn{background:var(--rose);color:#fff}
+  .final .btn:hover{background:#d69c8b}
+  .share{margin-top:14px}
+  .share .btn{background:transparent;border:1px solid rgba(244,239,231,.28);color:var(--paper)}
+  .share .btn:hover{background:rgba(244,239,231,.08)}
+  .restart{display:block;margin:30px auto 0;font-size:.84rem;color:var(--ink-soft);border-bottom:1px solid var(--line);padding-bottom:2px}
+  .foot{margin-top:44px;text-align:center;font-size:.78rem;color:var(--ink-soft);opacity:.85;line-height:1.6}
+  .foot a{color:var(--ink-soft)}
+
+  @media(min-width:640px){
+    .wrap{padding:0 32px}
+    .deck{min-height:400px}
+    .rank-row{grid-template-columns:160px 1fr 46px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ INTRO ============ -->
+<section class="screen on intro" id="s-intro">
+  <div class="wrap">
+    <span class="eyebrow">Myself Academy · Yoga</span>
+    <h1>Qual Yama e qual Niyama estão <em>te chamando</em> agora?</h1>
+    <p class="lead">Os dez princípios éticos do Yoga não são regras para decorar. São dez espelhos. Em cada fase da vida, dois deles ficam mais barulhentos do que os outros.</p>
+    <p class="lead">Responde 30 cards com a primeira coisa que vier. Sem pensar demais, que é justamente onde a verdade escapa.</p>
+    <div class="badges">
+      <span class="badge">30 cards</span>
+      <span class="badge">2 minutos</span>
+      <span class="badge">1 Yama + 1 Niyama</span>
+    </div>
+    <div class="cta-row"><button class="btn" id="start">Começar o teste</button></div>
+    <div class="book">
+      <span>🪷</span>
+      <p>Conteúdo inspirado em <b>Yamas e Niyamas: A Ética do Yoga</b>, de Deborah Adele, e na leitura que fazemos dele dentro da Myself Academy.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section class="screen quiz" id="s-quiz">
+  <div class="wrap" style="display:flex;flex-direction:column;flex:1">
+    <div class="topbar">
+      <span class="count" id="count">Card 1 de 30</span>
+      <button class="undo" id="undo" disabled>voltar um card</button>
+    </div>
+    <div class="bar"><i id="bar"></i></div>
+    <p class="prompt">Isso me representa?</p>
+    <div class="deck" id="deck"></div>
+    <div class="actions">
+      <button class="act no" id="act-no" aria-label="Não sou eu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        Não sou eu
+      </button>
+      <button class="act yes" id="act-yes" aria-label="Sou eu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1L12 21l7.7-7.6 1.1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+        Sou eu
+      </button>
+    </div>
+    <p class="keys">Arraste o card, clique nos botões ou use as setas ← →</p>
+  </div>
+</section>
+
+<!-- ============ LOADING ============ -->
+<section class="screen loading" id="s-loading">
+  <svg class="lotus" viewBox="0 0 100 100" fill="none" stroke="#c98f7e" stroke-width="2.5" stroke-linecap="round">
+    <path d="M50 12c8 12 8 26 0 38-8-12-8-26 0-38z"/>
+    <path d="M50 50C38 42 24 42 14 50c10 8 24 8 36 0z"/>
+    <path d="M50 50c12-8 26-8 36 0-10 8-24 8-36 0z"/>
+    <circle cx="50" cy="50" r="4"/>
+  </svg>
+  <p id="load-txt">lendo suas respostas</p>
+</section>
+
+<!-- ============ RESULTADO ============ -->
+<section class="screen result" id="s-result">
+  <div class="wrap">
+    <div class="r-head">
+      <span class="eyebrow">Seu resultado</span>
+      <h2 class="arche" id="arche"></h2>
+      <p class="arche-sub" id="arche-sub"></p>
+    </div>
+
+    <div class="pair">
+      <article class="pill yama">
+        <span class="tag">Seu Yama · relação com o mundo</span>
+        <h2 id="y-nome"></h2>
+        <p class="trad" id="y-trad"></p>
+        <p class="ess" id="y-ess"></p>
+      </article>
+      <article class="pill niyama">
+        <span class="tag">Seu Niyama · relação com você</span>
+        <h2 id="n-nome"></h2>
+        <p class="trad" id="n-trad"></p>
+        <p class="ess" id="n-ess"></p>
+      </article>
+    </div>
+
+    <!-- prévia bloqueada -->
+    <div class="sec locked" id="preview">
+      <p class="sec-title">O mapa completo</p>
+      <div class="inner">
+        <div class="block">
+          <h3><span>Como você se comporta</span>O que esse par revela sobre o seu dia a dia</h3>
+          <ul class="list"><li>Você tende a assumir mais do que cabe no dia e só percebe o peso quando o corpo avisa.</li><li>Costuma decidir rápido e revisar a decisão à noite, quando a casa silencia.</li><li>Guarda para si o que incomoda até virar tamanho grande demais para caber em uma conversa.</li></ul>
+        </div>
+      </div>
+      <div class="veil"></div>
+    </div>
+
+    <!-- FORM -->
+    <div class="gate" id="gate">
+      <div class="gate-in">
+        <span class="eyebrow">Falta pouco</span>
+        <h3>Quer o mapa completo desse par?</h3>
+        <p class="sub">A leitura curta acima já é sua. O mapa completo abre a parte que costuma doer e ajudar ao mesmo tempo.</p>
+        <ul class="peek">
+          <li>Como você se comporta quando esse Yama e esse Niyama estão no comando</li>
+          <li>O que te nutre de verdade e o que só parece que nutre</li>
+          <li>A sombra de cada um, escrita sem rodeio</li>
+          <li>Uma prática de 7 dias para cada princípio</li>
+          <li>Seu ranking completo nos 10 princípios</li>
+        </ul>
+        <form id="lead-form" novalidate>
+          <div class="field">
+            <label for="f-nome">Seu nome</label>
+            <input type="text" id="f-nome" name="nome" autocomplete="given-name" placeholder="Como te chamam">
+            <p class="msg" id="e-nome">Escreve seu nome para eu saber com quem falo.</p>
+          </div>
+          <div class="field">
+            <label for="f-email">E-mail</label>
+            <input type="email" id="f-email" name="email" autocomplete="email" inputmode="email" placeholder="voce@email.com">
+            <p class="msg" id="e-email">Confere esse e-mail, parece que falta alguma coisa.</p>
+          </div>
+          <div class="field">
+            <label for="f-zap">WhatsApp</label>
+            <input type="tel" id="f-zap" name="whatsapp" autocomplete="tel" inputmode="numeric" placeholder="(11) 90000-0000">
+            <p class="msg" id="e-zap">Coloca DDD e número, assim consigo te achar.</p>
+          </div>
+          <label class="consent">
+            <input type="checkbox" id="f-ok">
+            <span>Quero receber o resultado e conteúdos da Myself Academy sobre Yoga e prática. Posso sair quando quiser.</span>
+          </label>
+          <button class="btn rose" type="submit" id="unlock">Abrir meu mapa completo</button>
+          <p class="saved" id="saved">rascunho salvo</p>
+          <p class="privacy">Seus dados ficam com a Myself Academy e não são vendidos para ninguém. O que você digita aqui é salvo enquanto preenche, para o caso de o celular travar no meio. Para apagar, é só responder qualquer mensagem nossa pedindo.</p>
+        </form>
+      </div>
+    </div>
+
+    <!-- CONTEUDO COMPLETO -->
+    <div id="full" style="display:none">
+      <div class="sec">
+        <p class="sec-title">Seu Yama</p>
+        <div id="y-full"></div>
+      </div>
+      <div class="sec">
+        <p class="sec-title">Seu Niyama</p>
+        <div id="n-full"></div>
+      </div>
+      <div class="sec">
+        <p class="sec-title">Os dez, do mais alto ao mais baixo</p>
+        <div class="rank" id="rank"></div>
+        <p class="privacy" style="margin-top:18px">Os de baixo não são defeito nem virtude conquistada. São só os que estão mais quietos em você neste momento.</p>
+      </div>
+      <div class="final">
+        <span class="eyebrow">Myself Academy</span>
+        <h3 id="final-h">Esse par não se resolve lendo. Se resolve praticando.</h3>
+        <p>A Myself Academy é onde a gente estuda esses dez princípios no tapete e fora dele, com prática guiada e leitura semana a semana.</p>
+        <a class="btn" id="cta" href="#" target="_blank" rel="noopener">Conhecer a Myself Academy</a>
+        <div class="share"><button class="btn" id="share">Mandar meu resultado para alguém</button></div>
+      </div>
+      <button class="restart" id="restart">refazer o teste</button>
+    </div>
+
+    <p class="foot">Baseado em <b>Yamas e Niyamas: A Ética do Yoga</b>, de Deborah Adele.<br>As leituras de perfil são interpretação da Myself Academy, não do livro.</p>
+  </div>
+</section>
+
+<script>
+/* =========================================================
+   CONFIGURAÇÃO · edite somente este bloco
+   ========================================================= */
+const CONFIG = {
+  // URL que recebe os leads (Formspree, Google Apps Script, Zapier, Make,
+  // n8n, ManyChat...). Vazio = os leads ficam guardados só no navegador.
+  LEAD_ENDPOINT: "",
+  // "cors" para a maioria dos serviços. Use "no-cors" com Google Apps Script.
+  LEAD_MODE: "cors",
+  // Destino do botão final
+  CTA_URL: "https://hotmart.com/pt-br/marketplace/produtos/myself-academy/O99692316Q",
+  // WhatsApp da Myself, só dígitos com DDI. Ex: "5511999999999". Vazio esconde o atalho.
+  WHATSAPP_MSA: "",
+  // Endereço público do quiz, usado no compartilhamento
+  SHARE_URL: location.origin + location.pathname
+};
+
+/* =========================================================
+   OS DEZ PRINCÍPIOS
+   ========================================================= */
+const V = {
+  ahimsa:{grupo:"yama",nome:"Ahimsa",trad:"não violência",
+    ess:"Ahimsa é o princípio de não causar dano, e ele começa de dentro para fora. Quem tem esse Yama no topo costuma ser generosa com todo mundo e implacável consigo mesma. A cobrança nem parece violência, porque vem com voz de responsabilidade.",
+    comporta:["Você sente o clima de um ambiente antes das pessoas falarem, e ajusta o seu jeito para não incomodar.","Erra uma vez e revisa a cena por dias, procurando onde poderia ter feito melhor.","Aguenta desconforto calada por mais tempo do que deveria, para não criar problema.","É a primeira a defender uma amiga com a mesma frase que nunca aplicaria em você."],
+    gosta:["Conversa sem plateia, onde dá para baixar a guarda.","Cuidado que não vira mais uma cobrança na lista.","Ambiente onde ninguém precisa provar nada para ser bem recebido."],
+    sombra:"A autocrítica vestida de exigência. Você chama de padrão alto o que na prática é medo de não ser suficiente, e esse medo cobra no corpo antes de aparecer na conversa.",
+    pratica:["Todo dia, escreva uma frase que você disse para si mesma e não diria para uma amiga.","Passe um dia inteiro sem pedir desculpa por nada que não seja erro de verdade.","No tapete, saia de uma postura antes da dor chegar. Só para sentir como é.","No sétimo dia releia as frases. Costuma ser sempre a mesma, com roupa diferente."],
+    frase:"Ninguém trata bem quem tem medo de si. Coragem é a outra palavra para não violência."},
+  satya:{grupo:"yama",nome:"Satya",trad:"verdade",
+    ess:"Satya é dizer o que é. Quem tem esse Yama no topo costuma ter uma verdade inteira por dentro e uma versão editada por fora, ajustada para caber na sala. Não é mentira. É a diplomacia que virou hábito e foi ficando cara.",
+    comporta:["Você escolhe as palavras com cuidado, e às vezes escolhe tanto que a mensagem se perde.","Sai das conversas ensaiando o que deveria ter dito.","Sente no corpo quando concorda com algo em que não acredita.","Fala a verdade quando perguntam duas vezes, quase nunca na primeira."],
+    gosta:["Pessoas diretas, que economizam o seu tempo.","Espaço onde discordar não custa a relação.","Silêncio depois de conversa difícil, para o corpo assentar."],
+    sombra:"A verdade adiada. Você guarda o que precisa ser dito até ficar grande demais, e aí sai em um tamanho que ninguém consegue receber bem.",
+    pratica:["Por sete dias, repare quantas vezes você diz tanto faz sem que tanto faça.","Escolha uma conversa pequena e diga a coisa simples logo na primeira vez.","Antes de responder, respire uma vez inteira. A verdade costuma aparecer nesse intervalo.","Anote o que você não disse hoje. Essa lista é o seu material de estudo."],
+    frase:"Toda verdade que você engole vira peso em algum lugar do corpo."},
+  asteya:{grupo:"yama",nome:"Asteya",trad:"não roubar",
+    ess:"Asteya vai muito além de não pegar o que é dos outros. Fala de roubar tempo, atenção e espaço, e principalmente de roubar de si mesma a vida que ainda não começou. Quem tem esse Yama no topo vive com a sensação de estar devendo alguma coisa.",
+    comporta:["Compara a sua fase com a fase alheia e sempre sai perdendo na conta.","Adia o que é seu para resolver o que é dos outros, e chama isso de prioridade.","Carrega um projeto há anos sem começar, e ele pesa mais do que você admite.","Chega atrasada ou responde tarde com mais frequência do que gostaria."],
+    gosta:["Começos, primeiros dias, caderno novo.","Gente que cumpre o combinado, porque isso devolve confiança.","Tempo sozinha sem culpa, quando consegue."],
+    sombra:"A comparação. Ela parece motivação, mas subtrai. Cada vez que você mede a sua vida pela régua de outra pessoa, tira de você o direito de estar no seu próprio tempo.",
+    pratica:["Sete dias sem abrir rede social nos primeiros trinta minutos do dia.","Escolha uma coisa pequena que é sua e faça antes de qualquer favor.","Chegue cinco minutos antes em tudo esta semana e repare o que muda no corpo.","Escreva o que você adia. Depois marque data para a menor delas."],
+    frase:"O que você não vive fica devendo em algum lugar, e quem paga a conta é você."},
+  brahmacharya:{grupo:"yama",nome:"Brahmacharya",trad:"não excesso",
+    ess:"Brahmacharya é o uso consciente da energia. Não é abstinência, é medida. Quem tem esse Yama no topo costuma viver em dois modos, tudo ou nada, e chega no fim do dia sem nada sobrando justamente para quem mais importa.",
+    comporta:["Começa qualquer coisa em intensidade máxima, seja trabalho, treino ou paixão.","Só percebe o limite quando o corpo trava, e aí trava inteiro.","Preenche o silêncio com tela, som, conversa ou comida.","Confunde estar ocupada com estar viva."],
+    gosta:["Prática forte, suor, coisas que pedem entrega.","Pessoas intensas, que não fazem nada pela metade.","Dia vazio de propósito, quando finalmente aceita ter um."],
+    sombra:"O excesso disfarçado de dedicação. Você não para porque parar parece desperdício, e é justamente o não parar que desperdiça você.",
+    pratica:["Escolha uma atividade da semana e faça em oitenta por cento da sua força.","Quinze minutos por dia sem tela, sem som e sem tarefa.","No tapete, faça a versão mais simples da postura por sete dias.","Anote a hora em que a energia cai. Ali costuma estar o excesso da manhã."],
+    frase:"Intensidade sem medida não é entrega, é adiantamento de cansaço."},
+  aparigraha:{grupo:"yama",nome:"Aparigraha",trad:"não possessividade",
+    ess:"Aparigraha é abrir a mão. Vale para objetos, para pessoas, para versões de si mesma que já não servem e para o resultado que você planejou antes de começar. Quem tem esse Yama no topo segura com força e chama isso de cuidado.",
+    comporta:["Guarda coisas por causa de um dia que talvez venha.","Tem dificuldade de encerrar o que já acabou, seja trabalho, amizade ou expectativa.","Planeja o final antes do começo e sofre quando a realidade muda o roteiro.","Lembra de conversas antigas com detalhe demais."],
+    gosta:["Casa leve depois de uma boa faxina.","Recomeço, mudança de cidade, de móvel, de cabelo.","Pessoas que ficam sem precisar ser seguradas."],
+    sombra:"O apego ao resultado. Você entra em tudo já sabendo como deveria terminar, e isso rouba de você a única coisa que a prática oferece de verdade, que é o meio do caminho.",
+    pratica:["Sete dias, sete coisas para fora de casa. Uma por dia.","Escolha uma prática esta semana e não meça o resultado dela.","Escreva o nome de um ciclo que já acabou e o que ainda te prende nele.","Termine uma conversa sem precisar da última palavra."],
+    frase:"Mão fechada não segura melhor. Só cansa mais."},
+  saucha:{grupo:"niyama",nome:"Saucha",trad:"clareza e limpeza",
+    ess:"Saucha é limpeza, e não a versão moralista da palavra. É clareza no ambiente, no corpo e principalmente na cabeça. Quem tem esse Niyama no topo sente a bagunça de fora subir direto para dentro.",
+    comporta:["Não consegue pensar direito com a mesa desarrumada.","Anda com a mente cheia de abas abertas e dorme com elas.","Percebe rápido quando um ambiente ou uma relação está pesada.","Arruma a casa quando está ansiosa, mesmo sem perceber que é isso."],
+    gosta:["Manhã sem pressa e sem notificação.","Comida simples, roupa confortável, coisas sem excesso.","Gaveta organizada e pia vazia antes de dormir."],
+    sombra:"A limpeza vira controle. Você organiza o lado de fora para não olhar o de dentro, e a casa impecável passa a ser o lugar onde a bagunça real se esconde.",
+    pratica:["Dez minutos por dia para uma superfície só. Não a casa inteira.","Escreva todas as abas abertas da cabeça antes de dormir.","Um dia da semana sem notificação nenhuma.","Repare o que você arruma quando está incomodada. Isso é informação."],
+    frase:"Cabeça limpa não é cabeça vazia. É cabeça sem coisa velha ocupando lugar."},
+  santosha:{grupo:"niyama",nome:"Santosha",trad:"contentamento",
+    ess:"Santosha é o contentamento com o que já é. Não é conformismo e nem otimismo forçado. Quem tem esse Niyama no topo conquista e já está olhando para a próxima coisa, com a felicidade sempre marcada para depois.",
+    comporta:["Comemora pouco e por pouco tempo.","Percebe o que falta antes de perceber o que tem.","Tem uma lista mental de condições para finalmente relaxar.","Se cobra por não estar aproveitando, que é uma cobrança dentro da outra."],
+    gosta:["Coisas simples e repetidas, café da manhã, caminhada, a mesma música.","Gente que sabe ficar em silêncio junto.","Conquista pequena reconhecida em voz alta."],
+    sombra:"O adiamento. Você trata a satisfação como algo que se conquista no fim de uma lista, e a lista sempre ganha uma linha nova antes de acabar.",
+    pratica:["Todo dia, escreva uma coisa que já está boa e não precisa mudar.","Comemore uma conquista pequena em voz alta com alguém.","Sete dias sem a frase quando eu conseguir tal coisa.","Faça a mesma prática todos os dias e repare como ela muda sem você mudar nada."],
+    frase:"Se a felicidade depende da próxima coisa, ela vai depender da próxima de novo."},
+  tapas:{grupo:"niyama",nome:"Tapas",trad:"disciplina e calor",
+    ess:"Tapas é calor, o desconforto voluntário que transforma. Quem tem esse Niyama no topo começa com tudo e para na terceira semana, e não é preguiça. É que ninguém ensinou a ficar quando deixa de ser prazeroso.",
+    comporta:["Começa forte, com plano bonito e material novo.","Some quando a novidade passa e a rotina fica sem graça.","Se sente melhor com estrutura, mesmo dizendo que não gosta de regra.","Foge do desconforto na primeira porta de saída disponível."],
+    gosta:["Desafio com prazo e começo marcado.","Prática que pede corpo e cansa de um jeito bom.","Ver o progresso registrado em algum lugar."],
+    sombra:"A disciplina virar punição. Quando o fogo não tem medida ele deixa de aquecer e passa a queimar, e o que era prática vira mais uma forma de se cobrar.",
+    pratica:["Escolha uma prática pequena e faça sete dias seguidos, sem aumentar.","Nos dias sem vontade, faça a versão mínima. Cinco minutos contam.","Fique mais três respirações onde você normalmente sairia.","Marque em um papel visível. O olho precisa ver a sequência."],
+    frase:"Você não muda no dia empolgado. Muda no dia sem vontade."},
+  svadhyaya:{grupo:"niyama",nome:"Svadhyaya",trad:"autoestudo",
+    ess:"Svadhyaya é o estudo de si. Quem tem esse Niyama no topo repete os mesmos padrões com pessoas diferentes e só enxerga depois, quando a cena já passou. A boa notícia é que enxergar depois é onde todo mundo começa.",
+    comporta:["Reage no automático e entende o próprio comportamento horas mais tarde.","Tem curiosidade genuína sobre por que você é do jeito que é.","Repete o mesmo tipo de relação ou de conflito em contextos diferentes.","Coleciona terapia, livro e curso, às vezes mais do que consegue digerir."],
+    gosta:["Conversa de profundidade, mesmo que canse.","Escrever para entender, não para guardar.","Ficar sozinha um tempo depois de qualquer coisa intensa."],
+    sombra:"O autoestudo vira ruminação. Você se analisa tanto que a análise substitui a mudança, e entender o padrão fica confortável demais para largá-lo.",
+    pratica:["Todo dia uma frase só: hoje eu reagi assim porque.","Escolha um gatilho da semana e observe onde ele nasce no corpo.","Leia dois parágrafos do livro por dia. Só dois, e aplique um.","No sétimo dia procure o padrão que se repete nas sete frases."],
+    frase:"Entender o padrão não desfaz o padrão. Mas é onde a mão alcança."},
+  ishvara:{grupo:"niyama",nome:"Ishvara Pranidhana",trad:"entrega",
+    ess:"Ishvara Pranidhana é entrega, confiar em algo maior do que o seu controle. Quem tem esse Niyama no topo segura o volante com as duas mãos o tempo todo, e sente o mundo desabar quando o plano muda.",
+    comporta:["Planeja com antecedência e tem plano B para o plano B.","Delega pouco, porque acredita que ninguém vai fazer do jeito certo.","Fica desconfortável em situação sem previsão de fim.","Confunde estar no controle com estar segura."],
+    gosta:["Ritual, coisas que se repetem e sustentam.","Natureza, água, tudo que é maior do que você e não pede nada.","O momento da prática em que finalmente você para de comandar."],
+    sombra:"O controle. Ele funciona bem até o dia em que a vida não pede licença, e aí o que sustentava você é exatamente o que quebra.",
+    pratica:["Um dia da semana sem planejar nada. Nada mesmo.","Deixe uma decisão pequena nas mãos de outra pessoa.","No fim da prática, fique dois minutos parada sem objetivo nenhum.","Escreva o que não depende de você e releia quando apertar."],
+    frase:"Controlar tudo é um jeito cansado de ter medo."}
+};
+
+/* =========================================================
+   OS 30 CARDS  ·  v = princípio, w = peso
+   ========================================================= */
+const CARDS = [
+  {t:"Eu sou muito mais dura comigo do que jamais seria com uma amiga.",v:"ahimsa",w:1.1},
+  {t:"Já me peguei dizendo que estava tudo bem quando não estava nem perto disso.",v:"satya",w:1.1},
+  {t:"Assim que conquisto alguma coisa, já estou olhando para a próxima.",v:"santosha",w:1.1},
+  {t:"Eu vou até o limite e só percebo quando o corpo trava.",v:"brahmacharya",w:1.1},
+  {t:"Preciso controlar tudo para me sentir segura.",v:"ishvara",w:1.1},
+  {t:"Guardo coisas que não uso porque um dia podem servir.",v:"aparigraha",w:1.0},
+  {t:"Eu repito os mesmos padrões e só percebo depois.",v:"svadhyaya",w:1.1},
+  {t:"Casa bagunçada, cabeça bagunçada. Uma coisa puxa a outra em mim.",v:"saucha",w:1.1},
+  {t:"Eu me comparo com a vida dos outros mais do que gostaria.",v:"asteya",w:1.1},
+  {t:"Começo com tudo e abandono na terceira semana.",v:"tapas",w:1.1},
+  {t:"Quando erro, fico remoendo o assunto por dias.",v:"ahimsa",w:1.0},
+  {t:"Eu suavizo a minha opinião para não desagradar.",v:"satya",w:1.0},
+  {t:"Termino o dia sem energia sobrando para quem eu amo.",v:"brahmacharya",w:1.0},
+  {t:"É mais fácil ver o que falta do que o que já tem.",v:"santosha",w:0.95},
+  {t:"Tenho dificuldade de encerrar ciclos, mesmo os que já acabaram.",v:"aparigraha",w:1.1},
+  {t:"Ando com a mente cheia de abas abertas.",v:"saucha",w:1.0},
+  {t:"Sinto que devo alguma coisa a mim mesma, um plano que nunca sai do papel.",v:"asteya",w:1.0},
+  {t:"Fujo do desconforto sempre que aparece uma saída.",v:"tapas",w:1.0},
+  {t:"Reajo no automático e me arrependo em seguida.",v:"svadhyaya",w:1.0},
+  {t:"Tenho dificuldade de confiar que as coisas dão certo sem mim.",v:"ishvara",w:1.0},
+  {t:"Tem uma voz na minha cabeça apontando o que eu deveria ter feito melhor.",v:"ahimsa",w:0.95},
+  {t:"Meu jeito de me envolver com as coisas é tudo ou nada.",v:"brahmacharya",w:0.9},
+  {t:"Eu adio a felicidade para quando as coisas estiverem no lugar.",v:"santosha",w:1.0},
+  {t:"Tenho receio do que aconteceria se eu falasse exatamente o que penso.",v:"satya",w:0.9},
+  {t:"Preciso de ordem em volta para conseguir pensar.",v:"saucha",w:0.9},
+  {t:"Eu me apego ao resultado antes mesmo de começar.",v:"aparigraha",w:0.95},
+  {t:"Costumo deixar o que é meu para depois de resolver o que é dos outros.",v:"asteya",w:0.95},
+  {t:"A disciplina me falta justamente onde mais importa.",v:"tapas",w:0.9},
+  {t:"Quando o plano muda, eu desmonto junto.",v:"ishvara",w:0.95},
+  {t:"Tenho curiosidade real sobre por que eu sou do jeito que sou.",v:"svadhyaya",w:0.85}
+];
+
+/* =========================================================
+   OS 25 PARES
+   ========================================================= */
+const COMBOS = {
+  "ahimsa|saucha":{n:"Coração em ordem",d:"Você cuida do mundo em volta com um capricho que quase nunca sobra para você. Arrumar tudo é o seu jeito de não deixar ninguém desconfortável, inclusive a parte de você que anda cansada."},
+  "ahimsa|santosha":{n:"Doce com todos, exigente com você",d:"Você é generosa com as pessoas e sovina com o próprio reconhecimento. Comemora as conquistas dos outros com facilidade e as suas com desconfiança."},
+  "ahimsa|tapas":{n:"Força que ainda não se poupa",d:"Você tem uma disciplina que impressiona e usa ela contra você com a mesma eficiência. Falta descobrir que ficar firme e ser dura não são a mesma coisa."},
+  "ahimsa|svadhyaya":{n:"A que se estuda para se perdoar",d:"Você entende os seus mecanismos melhor do que a maioria, e ainda assim se julga por eles. O autoconhecimento já chegou, a gentileza está atrasada."},
+  "ahimsa|ishvara":{n:"Cuidado que quer descansar",d:"Você segura o mundo para que ninguém se machuque e chama isso de amor. Uma parte de você já sabe que não é o seu trabalho segurar tudo, só ainda não sabe como largar."},
+  "satya|saucha":{n:"Verdade sem ruído",d:"Você quer o essencial dito de forma simples, sem enfeite e sem rodeio. Quando o ambiente ou a conversa fica turva, você trava."},
+  "satya|santosha":{n:"A que fala e se basta",d:"Você está aprendendo que dizer a coisa certa não precisa vir acompanhada de pedido de aprovação. O que falta aqui não é coragem, é aceitar que ela já basta."},
+  "satya|tapas":{n:"Coragem em treino",d:"Você sabe exatamente o que precisa ser dito e adia porque dizer custa. Cada conversa evitada é o treino que você está deixando passar."},
+  "satya|svadhyaya":{n:"A que quer se ver inteira",d:"Você investiga a própria verdade com uma honestidade rara e mesmo assim edita a versão que sai para fora. O trabalho aqui é diminuir a distância entre as duas."},
+  "satya|ishvara":{n:"Verdade que solta o roteiro",d:"Você ensaia a conversa antes para controlar o desfecho, e o ensaio tira dela justamente o que tinha de verdadeiro. A entrega, no seu caso, é falar sem saber como termina."},
+  "asteya|saucha":{n:"A que quer o próprio espaço",d:"Você organiza a vida dos outros com facilidade e a sua fica para o fim da fila. Esse par pede que você tome de volta o tempo que anda emprestando sem cobrar."},
+  "asteya|santosha":{n:"O suficiente já está aqui",d:"Você mede a sua vida pela dos outros e sempre sai devendo na conta. O que falta não é conquista, é parar de usar régua alheia."},
+  "asteya|tapas":{n:"A que devolve tempo para si",d:"Você começa muita coisa pelos outros e pouca por você. A disciplina que você tem com compromisso dos outros é exatamente a que está faltando com os seus."},
+  "asteya|svadhyaya":{n:"A que percebe de quem é o tempo",d:"Você vive comparando e já entendeu que isso não leva a lugar nenhum, e mesmo assim compara. Aqui o estudo é notar a hora exata em que a comparação começa."},
+  "asteya|ishvara":{n:"A que confia no próprio tempo",d:"Você se sente atrasada para uma corrida que ninguém marcou. Confiar no seu tempo é o que devolve para você aquilo que a pressa anda roubando."},
+  "brahmacharya|saucha":{n:"Energia sem desperdício",d:"Você funciona bem quando tudo está no lugar e gasta muito para deixar tudo no lugar. Organizar te acalma e também te esvazia."},
+  "brahmacharya|santosha":{n:"A que aprende a parar antes",d:"Você vai até o fim porque parar no meio parece desistir. Contentamento aqui não é fazer menos, é reconhecer o suficiente quando ele chega."},
+  "brahmacharya|tapas":{n:"Fogo com medida",d:"Você tem combustível de sobra e nenhum termostato. A sua prática não é ter mais disciplina, é aprender a dosar a que você já tem."},
+  "brahmacharya|svadhyaya":{n:"A que percebe onde se gasta",d:"Você reconhece o próprio excesso, em geral no dia seguinte. O estudo aqui é encontrar o ponto exato em que a entrega vira exagero."},
+  "brahmacharya|ishvara":{n:"Intensidade que aprende a soltar",d:"Você se joga inteira e depois tenta controlar o resultado dessa entrega. As duas coisas juntas cansam mais do que qualquer uma delas sozinha."},
+  "aparigraha|saucha":{n:"Mãos leves, casa leve",d:"Você sente alívio real quando tira coisa de casa e demora bem mais para fazer isso com o resto. O que está guardado na gaveta costuma ser parecido com o que está guardado por dentro."},
+  "aparigraha|santosha":{n:"A que tem quando não segura",d:"Você aperta o que ama com medo de perder e é justamente o aperto que estraga. Ter o suficiente aqui é descobrir que segurar menos não é ter menos."},
+  "aparigraha|tapas":{n:"Disciplina de soltar",d:"Para você, largar é mais difícil do que persistir. A prática não é aguentar mais, é praticar terminar."},
+  "aparigraha|svadhyaya":{n:"A que se despede dos próprios personagens",d:"Você carrega versões antigas de si mesma como se ainda precisasse delas. Estudar quem você é hoje passa por deixar quem você foi descansar."},
+  "aparigraha|ishvara":{n:"Entrega em duas camadas",d:"Seus dois princípios falam a mesma língua, que é soltar. Um pede que você abra a mão do que tem, o outro que abra a mão do que planejou."}
+};
+
+/* =========================================================
+   ESTADO E ATALHOS
+   ========================================================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+let idx = 0;
+let answers = [];
+let stack = [];
+let result = null;
+let dragging = null;
+
+const deck = $("#deck");
+
+function show(id){
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("on"));
+  $(id).classList.add("on");
+  window.scrollTo(0, 0);
+}
+
+/* =========================================================
+   DECK DE CARDS
+   ========================================================= */
+function makeCard(i){
+  const c = document.createElement("article");
+  c.className = "card";
+  c.dataset.i = i;
+  c.innerHTML =
+    '<span class="qmark">Card ' + (i+1) + '</span>' +
+    '<p>' + esc(CARDS[i].t) + '</p>' +
+    '<span class="hint">arraste ou escolha abaixo</span>' +
+    '<span class="stamp yes">sou eu</span>' +
+    '<span class="stamp no">não sou</span>';
+  return c;
+}
+
+function place(node, depth, animate){
+  node.style.transition = animate ? "transform .3s cubic-bezier(.2,.8,.3,1), opacity .3s ease" : "none";
+  node.style.transform = "translateY(" + (depth*11) + "px) scale(" + (1 - depth*0.045) + ")";
+  node.style.zIndex = 10 - depth;
+  node.style.opacity = depth > 2 ? 0 : 1;
+}
+
+function buildDeck(){
+  deck.innerHTML = "";
+  stack = [];
+  const last = Math.min(idx + 2, CARDS.length - 1);
+  for(let i = last; i >= idx; i--){
+    const node = makeCard(i);
+    deck.appendChild(node);
+    stack.unshift(node);
+  }
+  stack.forEach((n, d) => place(n, d, false));
+  bindTop();
+  updateHud();
+}
+
+function updateHud(){
+  $("#count").textContent = "Card " + Math.min(idx+1, CARDS.length) + " de " + CARDS.length;
+  $("#bar").style.width = (idx / CARDS.length * 100) + "%";
+  $("#undo").disabled = idx === 0;
+}
+
+function bindTop(){
+  const top = stack[0];
+  if(!top) return;
+  top.addEventListener("pointerdown", onDown);
+}
+
+function onDown(e){
+  const node = e.currentTarget;
+  if(node !== stack[0]) return;
+  node.setPointerCapture(e.pointerId);
+  dragging = {node, x0:e.clientX, y0:e.clientY, dx:0, dy:0};
+  node.style.transition = "none";
+  node.addEventListener("pointermove", onMove);
+  node.addEventListener("pointerup", onUp);
+  node.addEventListener("pointercancel", onUp);
+}
+
+function onMove(e){
+  if(!dragging) return;
+  dragging.dx = e.clientX - dragging.x0;
+  dragging.dy = e.clientY - dragging.y0;
+  const n = dragging.node;
+  n.style.transform = "translate(" + dragging.dx + "px," + (dragging.dy*0.35) + "px) rotate(" + (dragging.dx*0.05) + "deg)";
+  const p = Math.min(Math.abs(dragging.dx) / 90, 1);
+  n.querySelector(".stamp.yes").style.opacity = dragging.dx > 0 ? p : 0;
+  n.querySelector(".stamp.no").style.opacity = dragging.dx < 0 ? p : 0;
+}
+
+function onUp(){
+  if(!dragging) return;
+  const {node, dx} = dragging;
+  node.removeEventListener("pointermove", onMove);
+  node.removeEventListener("pointerup", onUp);
+  node.removeEventListener("pointercancel", onUp);
+  dragging = null;
+  if(Math.abs(dx) > 78){
+    answer(dx > 0);
+  }else{
+    node.style.transition = "transform .3s cubic-bezier(.2,.8,.3,1)";
+    place(node, 0, true);
+    node.querySelector(".stamp.yes").style.opacity = 0;
+    node.querySelector(".stamp.no").style.opacity = 0;
+  }
+}
+
+function answer(yes){
+  const top = stack.shift();
+  if(!top) return;
+  const card = CARDS[idx];
+  answers.push({i:idx, t:card.t, v:card.v, w:card.w, yes:yes});
+  idx++;
+
+  top.style.transition = "transform .34s ease-out, opacity .34s ease-out";
+  top.style.transform = "translate(" + (yes ? 620 : -620) + "px," + (yes ? -50 : 50) + "px) rotate(" + (yes ? 22 : -22) + "deg)";
+  top.style.opacity = "0";
+  top.querySelector(".stamp." + (yes ? "yes" : "no")).style.opacity = 1;
+  setTimeout(() => top.remove(), 340);
+
+  stack.forEach((n, d) => place(n, d, true));
+  const next = idx + 2;
+  if(next < CARDS.length){
+    const node = makeCard(next);
+    deck.insertBefore(node, deck.firstChild);
+    place(node, 3, false);
+    stack.push(node);
+    requestAnimationFrame(() => place(node, 2, true));
+  }
+  bindTop();
+  updateHud();
+  if(idx >= CARDS.length) finish();
+}
+
+function undo(){
+  if(idx === 0) return;
+  idx--;
+  answers.pop();
+  buildDeck();
+}
+
+/* =========================================================
+   RESULTADO
+   ========================================================= */
+function compute(){
+  const raw = {}, maxw = {};
+  Object.keys(V).forEach(k => { raw[k] = 0; maxw[k] = 0; });
+  CARDS.forEach(c => { maxw[c.v] += c.w; });
+  answers.forEach(a => { raw[a.v] += a.yes ? a.w : -0.4 * a.w; });
+
+  const list = Object.keys(V).map(k => ({
+    k:k, grupo:V[k].grupo, nome:V[k].nome, trad:V[k].trad,
+    pontos:Math.round(raw[k]*100)/100,
+    pct:Math.round(((raw[k] + 0.4*maxw[k]) / (1.4*maxw[k])) * 100)
+  }));
+  const best = g => list.filter(x => x.grupo === g).sort((a,b) => b.pontos - a.pontos)[0];
+  const y = best("yama"), n = best("niyama");
+  const combo = COMBOS[y.k + "|" + n.k] || {n:V[y.k].nome + " e " + V[n.k].nome, d:""};
+  return {y:y, n:n, combo:combo, ranking:list.sort((a,b) => b.pct - a.pct)};
+}
+
+function bloco(key, isNiyama){
+  const v = V[key];
+  const cls = isNiyama ? "block niyama" : "block";
+  const li = arr => arr.map(x => "<li>" + esc(x) + "</li>").join("");
+  return '' +
+    '<div class="' + cls + '">' +
+      '<h3><span>Como você se comporta</span>Quando ' + esc(v.nome) + ' está no comando</h3>' +
+      '<ul class="list">' + li(v.comporta) + '</ul>' +
+      '<div class="shadow-box"><b>A sombra desse princípio</b>' + esc(v.sombra) + '</div>' +
+    '</div>' +
+    '<div class="' + cls + '">' +
+      '<h3><span>O que te nutre</span>O que costuma fazer bem para quem tem ' + esc(v.nome) + ' no topo</h3>' +
+      '<ul class="list">' + li(v.gosta) + '</ul>' +
+    '</div>' +
+    '<div class="' + cls + '">' +
+      '<h3><span>Sua prática de 7 dias</span>Pequeno, diário e possível</h3>' +
+      '<ul class="list">' + li(v.pratica) + '</ul>' +
+    '</div>' +
+    '<blockquote class="quote">' + esc(v.frase) +
+      '<small>leitura Myself sobre o capítulo de ' + esc(v.nome) + '</small>' +
+    '</blockquote>';
+}
+
+function finish(){
+  show("#s-loading");
+  const msgs = ["lendo suas respostas", "cruzando os dez princípios", "encontrando o seu par"];
+  let m = 0;
+  const timer = setInterval(() => { m++; if(msgs[m]) $("#load-txt").textContent = msgs[m]; }, 750);
+  setTimeout(() => {
+    clearInterval(timer);
+    result = compute();
+    render();
+    show("#s-result");
+  }, 2300);
+}
+
+function render(){
+  const {y, n, combo, ranking} = result;
+  $("#arche").textContent = combo.n;
+  $("#arche-sub").textContent = combo.d;
+  $("#y-nome").textContent = y.nome;
+  $("#y-trad").textContent = y.trad;
+  $("#y-ess").textContent = V[y.k].ess;
+  $("#n-nome").textContent = n.nome;
+  $("#n-trad").textContent = n.trad;
+  $("#n-ess").textContent = V[n.k].ess;
+  $("#y-full").innerHTML = bloco(y.k, false);
+  $("#n-full").innerHTML = bloco(n.k, true);
+  $("#final-h").textContent = combo.n + " não se resolve lendo. Se resolve praticando.";
+  $("#cta").href = CONFIG.CTA_URL;
+
+  $("#rank").innerHTML = ranking.map(r =>
+    '<div class="rank-row ' + (r.grupo === "niyama" ? "niyama" : "") + '">' +
+      '<span class="nm">' + esc(r.nome) + '<i>' + esc(r.trad) + '</i></span>' +
+      '<span class="track"><i data-pct="' + r.pct + '"></i></span>' +
+      '<span class="pc">' + r.pct + '%</span>' +
+    '</div>'
+  ).join("");
+
+  document.title = combo.n + " · Yamas e Niyamas · Myself Academy";
+}
+
+/* =========================================================
+   CAPTAÇÃO DE LEAD
+   ========================================================= */
+const LEAD_KEY = "msa_yama_lead";
+const ID_KEY = "msa_yama_id";
+
+function store(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+function load(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+
+let leadId = load(ID_KEY);
+if(!leadId){
+  leadId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
+         : "lead-" + Date.now() + "-" + Math.random().toString(16).slice(2);
+  store(ID_KEY, leadId);
+}
+
+const params = new URLSearchParams(location.search);
+const utm = {};
+["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(k => {
+  if(params.get(k)) utm[k] = params.get(k);
+});
+
+function onlyDigits(s){ return (s || "").replace(/\D/g, ""); }
+
+function maskPhone(s){
+  const d = onlyDigits(s).slice(0, 11);
+  if(d.length <= 2) return d;
+  if(d.length <= 6) return "(" + d.slice(0,2) + ") " + d.slice(2);
+  if(d.length <= 10) return "(" + d.slice(0,2) + ") " + d.slice(2,6) + "-" + d.slice(6);
+  return "(" + d.slice(0,2) + ") " + d.slice(2,7) + "-" + d.slice(7);
+}
+
+function payload(status){
+  const zap = onlyDigits($("#f-zap").value);
+  return {
+    id: leadId,
+    status: status,
+    origem: "quiz-yamas-niyamas",
+    enviado_em: new Date().toISOString(),
+    nome: $("#f-nome").value.trim(),
+    email: $("#f-email").value.trim(),
+    whatsapp: $("#f-zap").value.trim(),
+    whatsapp_e164: zap ? "55" + zap : "",
+    consentimento: $("#f-ok").checked,
+    yama: result ? result.y.nome : "",
+    yama_traducao: result ? result.y.trad : "",
+    niyama: result ? result.n.nome : "",
+    niyama_traducao: result ? result.n.trad : "",
+    arquetipo: result ? result.combo.n : "",
+    ranking: result ? result.ranking.map(r => ({ principio:r.nome, grupo:r.grupo, pontos:r.pontos, percentual:r.pct })) : [],
+    respostas: answers.map(a => ({ card:a.t, principio:V[a.v].nome, resposta:a.yes ? "sou eu" : "não sou eu" })),
+    pagina: location.href,
+    referrer: document.referrer || "",
+    utm: utm
+  };
+}
+
+let lastSent = "";
+let sending = false;
+
+function send(status){
+  const data = payload(status);
+  const finger = status + "|" + data.nome + "|" + data.email + "|" + data.whatsapp + "|" + data.consentimento;
+  if(status === "parcial" && finger === lastSent) return Promise.resolve();
+  lastSent = finger;
+  store(LEAD_KEY, JSON.stringify(data));
+
+  if(!CONFIG.LEAD_ENDPOINT){
+    console.info("[Myself · lead " + status + "] configure CONFIG.LEAD_ENDPOINT para enviar", data);
+    return Promise.resolve();
+  }
+  return fetch(CONFIG.LEAD_ENDPOINT, {
+    method: "POST",
+    mode: CONFIG.LEAD_MODE === "no-cors" ? "no-cors" : "cors",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(data),
+    keepalive: true
+  }).catch(function(err){ console.warn("[Myself · lead] falha no envio", err); });
+}
+
+let debounce = null;
+let dirty = false;
+
+function touched(){
+  const v = $("#f-nome").value.trim() + $("#f-email").value.trim() + onlyDigits($("#f-zap").value);
+  return v.length > 0;
+}
+
+function onType(){
+  if(!touched()) return;
+  dirty = true;
+  $("#saved").classList.remove("on");
+  clearTimeout(debounce);
+  debounce = setTimeout(function(){
+    send("parcial");
+    dirty = false;
+    $("#saved").classList.add("on");
+  }, 800);
+}
+
+["#f-nome","#f-email","#f-zap"].forEach(function(sel){
+  $(sel).addEventListener("input", function(e){
+    if(sel === "#f-zap") e.target.value = maskPhone(e.target.value);
+    onType();
+  });
+});
+$("#f-ok").addEventListener("change", onType);
+
+window.addEventListener("pagehide", function(){
+  if(dirty && touched()) send("parcial");
+});
+document.addEventListener("visibilitychange", function(){
+  if(document.visibilityState === "hidden" && dirty && touched()) send("parcial");
+});
+
+/* validação */
+function setErr(field, msg, on){
+  $(field).classList.toggle("err", on);
+  $(msg).classList.toggle("on", on);
+}
+
+function valida(){
+  const nome = $("#f-nome").value.trim();
+  const email = $("#f-email").value.trim();
+  const zap = onlyDigits($("#f-zap").value);
+  const okNome = nome.length >= 2;
+  const okMail = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email);
+  const okZap = zap.length >= 10 && zap.length <= 11;
+  setErr("#f-nome", "#e-nome", !okNome);
+  setErr("#f-email", "#e-email", !okMail);
+  setErr("#f-zap", "#e-zap", !okZap);
+  return okNome && okMail && okZap;
+}
+
+function fillBars(){
+  requestAnimationFrame(function(){
+    document.querySelectorAll("#rank .track i").forEach(function(b){
+      b.style.width = b.dataset.pct + "%";
+    });
+  });
+}
+
+function unlock(){
+  $("#preview").style.display = "none";
+  $("#gate").style.display = "none";
+  $("#full").style.display = "block";
+  fillBars();
+  store("msa_yama_unlocked", "1");
+  $("#full").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+$("#lead-form").addEventListener("submit", function(e){
+  e.preventDefault();
+  if(!valida()) return;
+  const btn = $("#unlock");
+  if(sending) return;
+  sending = true;
+  btn.textContent = "abrindo...";
+  clearTimeout(debounce);
+  Promise.resolve(send("completo")).then(function(){
+    sending = false;
+    btn.textContent = "Abrir meu mapa completo";
+    unlock();
+  });
+});
+
+/* prefill de quem já preencheu antes */
+(function(){
+  const raw = load(LEAD_KEY);
+  if(!raw) return;
+  try{
+    const d = JSON.parse(raw);
+    if(d.nome) $("#f-nome").value = d.nome;
+    if(d.email) $("#f-email").value = d.email;
+    if(d.whatsapp) $("#f-zap").value = d.whatsapp;
+    if(d.consentimento) $("#f-ok").checked = true;
+  }catch(e){}
+})();
+
+/* =========================================================
+   COMPARTILHAR
+   ========================================================= */
+$("#share").addEventListener("click", function(){
+  const txt = "Fiz o teste dos Yamas e Niyamas e o meu resultado foi: " + result.combo.n +
+              " (" + result.y.nome + " + " + result.n.nome + "). Faz o seu: " + CONFIG.SHARE_URL;
+  if(navigator.share){
+    navigator.share({ title:"Yamas e Niyamas · Myself Academy", text:txt }).catch(function(){});
+  }else{
+    window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank", "noopener");
+  }
+});
+
+/* =========================================================
+   NAVEGAÇÃO
+   ========================================================= */
+$("#start").addEventListener("click", function(){
+  idx = 0; answers = [];
+  buildDeck();
+  show("#s-quiz");
+});
+$("#act-yes").addEventListener("click", function(){ if(stack[0]) answer(true); });
+$("#act-no").addEventListener("click", function(){ if(stack[0]) answer(false); });
+$("#undo").addEventListener("click", undo);
+$("#restart").addEventListener("click", function(){
+  idx = 0; answers = []; result = null;
+  $("#preview").style.display = "";
+  $("#gate").style.display = "";
+  $("#full").style.display = "none";
+  show("#s-intro");
+});
+
+document.addEventListener("keydown", function(e){
+  if(!$("#s-quiz").classList.contains("on")) return;
+  if(e.key === "ArrowRight"){ e.preventDefault(); if(stack[0]) answer(true); }
+  if(e.key === "ArrowLeft"){ e.preventDefault(); if(stack[0]) answer(false); }
+});
+</script>
+</body>
+</html>
